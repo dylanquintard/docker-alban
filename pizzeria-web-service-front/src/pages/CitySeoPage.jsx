@@ -359,17 +359,17 @@ export default function CitySeoPage({ forcedCitySlug = "" }) {
   const introSections = useMemo(
     () => [
       {
-        title: tr("Notre camion pizza", "Our pizza truck"),
+        title: tr("Notre FoodTruck", "Our food truck"),
         body: tr(
-          "Installe en Moselle, pres de Thionville (57), notre camion pizza vous propose des pizzas artisanales preparees avec soin et passion. Nous venons au plus pres de vous pour partager une cuisine conviviale, genereuse et pleine d'authenticite.",
-          "Based in Moselle, near Thionville, our pizza truck serves artisan pizzas prepared with care and passion. We come as close as possible to you to share a warm, generous and authentic style of cooking."
+          "Installé en Moselle, Il Forno d’Oro sillonne les communes alentour pour vous proposer des pizzas napolitaines artisanales préparées à la commande. Notre objectif : vous faire découvrir une pizza authentique, généreuse et conviviale, au plus près de chez vous.",
+          "Based in Moselle, Il Forno d’Oro travels to nearby towns and villages to serve handmade Neapolitan pizzas made to order. We want to bring authentic, generously topped pizzas made for sharing right to your area."
         ),
       },
       {
-        title: tr("Notre facon de faire", "How we work"),
+        title: tr("Notre exigence", "Our standards"),
         body: tr(
-          "Nous selectionnons des produits italiens de qualite pour composer une base d'ingredients savoureuse, avec une pate travaillee facon napolitaine, bien aeree et legere. Le tout est cuit dans un four napolitain au feu de bois, pour offrir des pizzas riches en gout et en caractere.",
-          "We select quality Italian products to build a flavorful ingredient base, with a light and airy Neapolitan-style dough. Everything is baked in a wood-fired Neapolitan oven to deliver pizzas full of taste and character."
+          "Chaque détail compte. Des recettes travaillées, des produits soigneusement sélectionnés et une préparation réalisée avec attention, pour vous servir des pizzas qui ont du goût.",
+          "Every detail matters. We refine our recipes, select our ingredients carefully and prepare each pizza with care to make sure it’s full of flavor."
         ),
       },
     ],
@@ -528,7 +528,7 @@ export default function CitySeoPage({ forcedCitySlug = "" }) {
           Pizza {cityDisplay}
         </h1>
         <p className="max-w-3xl text-sm text-stone-300 sm:text-base">
-          Retrouvez ci-dessous les horaires de couvertures pour {cityDisplay}.
+          Retrouvez ci-dessous nos horaires d'ouverture pour {cityDisplay}.
         </p>
       </header>
 
@@ -545,7 +545,7 @@ export default function CitySeoPage({ forcedCitySlug = "" }) {
             to="/planing"
             className="rounded-full border border-white/30 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
           >
-            Consulter les horaires d'ouvertures du camion pizza
+            Consulter nos horaires d'ouvertures
           </Link>
         </div>
       </section>

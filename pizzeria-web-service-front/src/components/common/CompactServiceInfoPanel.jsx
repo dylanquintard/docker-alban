@@ -193,7 +193,7 @@ export default function CompactServiceInfoPanel({
             {tr("Emplacements & horaires d'ouverture", "Locations & opening hours")}
           </p>
           <h2 className={`mt-2 font-display uppercase tracking-wide text-white ${titleClass}`}>
-            {tr("Ou nous trouver", "Where to find us")}
+            {tr("Où nous trouver", "Where to find us")}
           </h2>
         </div>
 
@@ -247,29 +247,29 @@ export default function CompactServiceInfoPanel({
             {tr("Nos services", "Our services")}
           </p>
           <h2 className={`mt-2 font-display uppercase tracking-wide text-white ${titleClass}`}>
-            {tr("A emporter uniquement", "Takeaway only")}
+            {tr("A EMPORTER UNIQUEMENT", "Takeaway only")}
           </h2>
 
           <div className="mt-4 grid gap-2.5">
             <div className={`rounded-2xl border border-white/10 bg-black/20 ${cardPaddingClass}`}>
               <p className={`font-bold text-white ${serviceTitleClass}`}>
-                {tr("Commandez en lignes, recuperer sur place", "Order online, collect on site")}
+                {tr("Commande en ligne & retrait au camion", "Online ordering & pickup at the truck")}
               </p>
               <p className={`text-stone-300 ${serviceTextClass}`}>
                 {tr(
-                  "Commandez, choisissez votre creneau, puis recuperez votre pizza au camion, on essaye de garantir un respect des timings de retrait au maximum !",
-                  "Order, choose your time slot, then collect your pizza at the truck. We do our best to keep pickup timing as accurate as possible."
+                  "Commandez vos pizzas en ligne, choisissez votre créneau de retrait et récupérez votre commande directement au camion. Chaque pizza est préparée à la commande pour vous garantir une qualité constante.",
+                  "Order your pizzas online, choose your pickup time and collect your order directly at the truck. Every pizza is made to order to ensure consistent quality."
                 )}
               </p>
             </div>
             <div className={`rounded-2xl border border-white/10 bg-black/20 ${cardPaddingClass}`}>
               <p className={`font-bold text-white ${serviceTitleClass}`}>
-                {tr("Qualite itallienne", "Italian quality")}
+                {tr("LA QUALITÉ AVANT TOUT", "QUALITY COMES FIRST")}
               </p>
               <p className={`text-stone-300 ${serviceTextClass}`}>
                 {tr(
-                  "Une pate preparee sur place avec la farine d'italie, des produits selectionnes pour leurs qualites et une cuisson minute pour garantir une pizza pleine de saveurs .",
-                  "Dough prepared on site with flour from Italy, carefully selected ingredients and minute baking to guarantee a pizza full of flavor."
+                  "Des ingrédients italiens soigneusement sélectionnés et une pâte travaillée avec passion. Chaque pizza est façonnée à la main et cuite à la commande pour vous offrir le meilleur de la pizza napolitaine.",
+                  "Carefully selected Italian ingredients and dough made with passion. Each pizza is shaped by hand and baked to order to bring you the best of Neapolitan pizza."
                 )}
               </p>
             </div>

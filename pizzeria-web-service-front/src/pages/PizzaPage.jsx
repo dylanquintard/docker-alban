@@ -154,10 +154,6 @@ export default function PizzaPage() {
         <h1 className="font-display text-4xl uppercase tracking-[0.08em] text-white sm:text-5xl">
           {tr("Nos pizzas", "Our pizzas")}
         </h1>
-        <p className="max-w-3xl text-sm text-stone-300 sm:text-base">
-          {tr("Notre travail, nos pizzas a emporter :", "Our work, our pizzas to take away:")}
-        </p>
-
         <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/order"
@@ -208,12 +204,12 @@ export default function PizzaPage() {
 
       <section className="space-y-3">
         <h2 className="font-display text-3xl uppercase tracking-[0.08em] text-white sm:text-4xl">
-          {tr("Nos selections du moment", "Our featured selections")}
+          {tr("NOS SÉLECTIONS DU MOMENT", "Our featured selections")}
         </h2>
         <p className="max-w-3xl text-sm text-stone-300 sm:text-base">
           {tr(
-            "Une selection mise en avant par l'equipe. Commandez en ligne en quelques clics.",
-            "A featured selection curated by the team. Order online in just a few clicks."
+            "Découvrez notre sélection du moment et laissez-vous tenter par nos pizzas napolitaines.",
+            "Discover our current selection and treat yourself to one of our Neapolitan pizzas."
           )}
         </p>
         <FeaturedPizzaSuggestions
