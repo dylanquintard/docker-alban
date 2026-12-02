@@ -134,6 +134,7 @@ export default function Header() {
     { to: "/menu", label: tr("Menu", "Menu") },
     { to: "/planing", label: tr("Horaires & Emplacements", "Hours & Locations") },
     { to: "/a-propos", label: tr("À propos", "About") },
+    { to: "/privatisation", label: tr("Privatisation", "Private hire") },
     { to: "/contact", label: tr("Contact", "Contact") },
     { to: "/blog", label: tr("Blog", "Blog") },
   ];
@@ -278,7 +279,7 @@ export default function Header() {
     <header ref={headerRef} className="app-header fixed inset-x-0 top-0 z-50 border-b border-saffron/20 bg-charcoal/90 backdrop-blur-xl">
       <div className="section-shell">
         <div className="flex min-h-[84px] min-w-0 items-center justify-between gap-1.5 py-2 sm:gap-2">
-          <Link to="/" className="inline-flex min-w-0 flex-1 items-center bg-transparent p-0 sm:flex-none sm:shrink-0">
+          <Link to="/" className="inline-flex min-w-0 flex-1 items-center bg-transparent p-0 sm:flex-none xl:shrink">
             {headerLogoUrl && !hasLogoError ? (
               // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
               <img
@@ -288,7 +289,7 @@ export default function Header() {
                 alt={siteSettings.siteName || DEFAULT_SITE_SETTINGS.siteName}
                 width={520}
                 height={112}
-                className="block h-24 w-auto max-w-[min(78vw,360px)] object-contain sm:h-28 sm:max-w-[520px]"
+                className="block h-24 w-auto max-w-[min(78vw,360px)] object-contain sm:h-28 sm:max-w-[520px] xl:max-w-full"
                 loading={shouldEagerLoadLogo ? "eager" : "lazy"}
                 fetchPriority={shouldEagerLoadLogo ? "high" : "auto"}
                 decoding="async"

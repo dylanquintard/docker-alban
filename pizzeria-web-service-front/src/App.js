@@ -35,6 +35,7 @@ const Menu = lazyWithSingleReload(() => import("./pages/Menu"), "route-menu");
 const TourneeCamion = lazyWithSingleReload(() => import("./pages/planing"), "route-planing");
 const APropos = lazyWithSingleReload(() => import("./pages/APropos"), "route-a-propos");
 const ContactPage = lazyWithSingleReload(() => import("./pages/ContactPage"), "route-contact");
+const Privatisation = lazyWithSingleReload(() => import("./pages/Privatisation"), "route-privatisation");
 const LocalSeoPage = lazyWithSingleReload(() => import("./pages/LocalSeoPage"), "route-local-seo");
 const CitySeoPage = lazyWithSingleReload(() => import("./pages/CitySeoPage"), "route-city-seo");
 const PizzaPage = lazyWithSingleReload(() => import("./pages/PizzaPage"), "route-pizza");
@@ -223,6 +224,7 @@ function AppRoutes() {
           <Route path="/tournée" element={<Navigate to="/planing" replace />} />
           <Route path="/a-propos" element={<APropos />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privatisation" element={<Privatisation />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/mentions-legales" element={<LegalMentions />} />
           <Route path="/confidentialite" element={<PrivacyPolicy />} />

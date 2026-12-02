@@ -8,6 +8,6 @@ module.exports = {
     "./src/main.jsx",
     "./src/App.js",
     "./src/components/**/*.{js,jsx,ts,tsx}",
-    "./src/pages/{APropos,Blog,BlogArticle,CitySeoPage,ContactPage,Gallery,Home,LegalMentions,LocalSeoPage,Menu,NotFound,PrivacyPolicy,TermsPage,planing}.jsx",
+    "./src/pages/{APropos,Blog,BlogArticle,CitySeoPage,ContactPage,Gallery,Home,LegalMentions,LocalSeoPage,Menu,NotFound,PrivacyPolicy,Privatisation,TermsPage,planing}.jsx",
   ],
 };

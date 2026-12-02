@@ -8,17 +8,20 @@ import { sanitizeAbsoluteHttpUrl } from "../../utils/url";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function ContactPanel({ sectionId, sectionClassName = "" }) {
+export default function ContactPanel({ sectionId, sectionClassName = "", quoteRequest = false }) {
   const { user } = useContext(AuthContext);
   const { language, tr } = useLanguage();
   const { settings } = useSiteSettings();
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
-  const [contactSubject, setContactSubject] = useState("");
+  const [contactSubject, setContactSubject] = useState(null);
   const [contactMessage, setContactMessage] = useState("");
   const [contactFeedback, setContactFeedback] = useState("");
   const [contactFeedbackTone, setContactFeedbackTone] = useState("info");
   const [submittingContact, setSubmittingContact] = useState(false);
+  const subject = contactSubject ?? (
+    quoteRequest ? tr("Demande de devis – Privatisation", "Quote request – Private truck hire") : ""
+  );
 
   useEffect(() => {
     if (!user) return;
@@ -61,10 +64,10 @@ export default function ContactPanel({ sectionId, sectionClassName = "" }) {
       await sendContactEmail({
         name: contactName.trim(),
         email: normalizedEmail,
-        subject: contactSubject.trim(),
+        subject: subject.trim(),
         message: contactMessage.trim(),
       });
-      setContactSubject("");
+      setContactSubject(null);
       setContactMessage("");
       setContactFeedback(
         tr(
@@ -94,100 +97,109 @@ export default function ContactPanel({ sectionId, sectionClassName = "" }) {
 
   return (
     <section id={sectionId} className={sectionClassName}>
-      <div className="rounded-3xl border border-white/10 bg-oven-glow p-8 sm:p-10">
-        <p className="theme-light-keep-dark text-sm uppercase tracking-[0.25em] text-saffron">
-          {tr("Nous contacter", "Contact us")}
-        </p>
-        <h2 className="mt-2 font-display text-4xl uppercase tracking-wide text-white">
-          {tr("On vous repond rapidement", "We reply quickly")}
-        </h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <div className="rounded-2xl bg-charcoal/70 p-5">
-            <p className="theme-light-keep-dark text-sm uppercase tracking-wider text-saffron">
-              {tr("Telephone", "Phone")}
+      <div className={quoteRequest ? "glass-panel p-5 sm:p-6" : "rounded-3xl border border-white/10 bg-oven-glow p-8 sm:p-10"}>
+        {!quoteRequest && (
+          <>
+            <p className="theme-light-keep-dark text-sm uppercase tracking-[0.25em] text-saffron">
+              {tr("Nous contacter", "Contact us")}
             </p>
-            {phone ? (
-              <a
-                href={`tel:${phone.replace(/\s+/g, "")}`}
-                className="mt-2 inline-flex text-lg font-semibold text-white hover:text-saffron"
-              >
-                {phone}
-              </a>
-            ) : (
-              <p className="mt-2 text-lg font-semibold text-white">
-                {tr("Numéro a venir", "Number coming soon")}
-              </p>
-            )}
-          </div>
-          <div className="rounded-2xl bg-charcoal/70 p-5">
-            <p className="theme-light-keep-dark text-sm uppercase tracking-wider text-saffron">Email</p>
-            {email ? (
-              <a
-                href={`mailto:${email}`}
-                className="mt-2 inline-flex text-lg font-semibold text-white hover:text-saffron"
-              >
-                {email}
-              </a>
-            ) : (
-              <p className="mt-2 text-lg font-semibold text-white">adresse@email-a-venir.com</p>
-            )}
-          </div>
-          <div className="rounded-2xl bg-charcoal/70 p-5">
-            <p className="theme-light-keep-dark text-sm uppercase tracking-wider text-saffron">
-              {tr("Infos utiles", "Useful info")}
-            </p>
-            {serviceArea ? <p className="mt-2 text-sm font-semibold text-white">{serviceArea}</p> : null}
-            {address ? <p className="mt-2 text-sm text-stone-300">{address}</p> : null}
-            {mapsUrl ? (
-              <a
-                href={mapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-flex rounded-full border border-saffron/50 px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-saffron transition hover:bg-saffron/10"
-              >
-                {tr("Voir sur la carte", "View on map")}
-              </a>
-            ) : null}
-            <div className="mt-4 flex flex-wrap gap-3">
-              {instagramUrl ? (
-                <a
-                  href={instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full border border-white/15 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-white transition hover:bg-white/10"
-                >
-                  Instagram
-                </a>
-              ) : null}
-              {facebookUrl ? (
-                <a
-                  href={facebookUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full border border-white/15 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-white transition hover:bg-white/10"
-                >
-                  Facebook
-                </a>
-              ) : null}
-              {tiktokUrl ? (
-                <a
-                  href={tiktokUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full border border-white/15 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-white transition hover:bg-white/10"
-                >
-                  TikTok
-                </a>
-              ) : null}
+            <h2 className="mt-2 font-display text-4xl uppercase tracking-wide text-white">
+              {tr("On vous repond rapidement", "We reply quickly")}
+            </h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <div className="rounded-2xl bg-charcoal/70 p-5">
+                <p className="theme-light-keep-dark text-sm uppercase tracking-wider text-saffron">
+                  {tr("Telephone", "Phone")}
+                </p>
+                {phone ? (
+                  <a
+                    href={`tel:${phone.replace(/\s+/g, "")}`}
+                    className="mt-2 inline-flex text-lg font-semibold text-white hover:text-saffron"
+                  >
+                    {phone}
+                  </a>
+                ) : (
+                  <p className="mt-2 text-lg font-semibold text-white">
+                    {tr("Numéro a venir", "Number coming soon")}
+                  </p>
+                )}
+              </div>
+              <div className="rounded-2xl bg-charcoal/70 p-5">
+                <p className="theme-light-keep-dark text-sm uppercase tracking-wider text-saffron">Email</p>
+                {email ? (
+                  <a
+                    href={`mailto:${email}`}
+                    className="mt-2 inline-flex text-lg font-semibold text-white hover:text-saffron"
+                  >
+                    {email}
+                  </a>
+                ) : (
+                  <p className="mt-2 text-lg font-semibold text-white">adresse@email-a-venir.com</p>
+                )}
+              </div>
+              <div className="rounded-2xl bg-charcoal/70 p-5">
+                <p className="theme-light-keep-dark text-sm uppercase tracking-wider text-saffron">
+                  {tr("Infos utiles", "Useful info")}
+                </p>
+                {serviceArea ? <p className="mt-2 text-sm font-semibold text-white">{serviceArea}</p> : null}
+                {address ? <p className="mt-2 text-sm text-stone-300">{address}</p> : null}
+                {mapsUrl ? (
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-flex rounded-full border border-saffron/50 px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-saffron transition hover:bg-saffron/10"
+                  >
+                    {tr("Voir sur la carte", "View on map")}
+                  </a>
+                ) : null}
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {instagramUrl ? (
+                    <a
+                      href={instagramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-white/15 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-white transition hover:bg-white/10"
+                    >
+                      Instagram
+                    </a>
+                  ) : null}
+                  {facebookUrl ? (
+                    <a
+                      href={facebookUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-white/15 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-white transition hover:bg-white/10"
+                    >
+                      Facebook
+                    </a>
+                  ) : null}
+                  {tiktokUrl ? (
+                    <a
+                      href={tiktokUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-white/15 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-white transition hover:bg-white/10"
+                    >
+                      TikTok
+                    </a>
+                  ) : null}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
 
-        <div className="mt-6 rounded-2xl border border-white/15 bg-charcoal/70 p-5">
-          <p className="theme-light-keep-dark text-sm uppercase tracking-wider text-saffron">
-            {tr("Formulaire de contact", "Contact form")}
+          </>
+        )}
+        <div className={quoteRequest ? undefined : "mt-6 rounded-2xl border border-white/15 bg-charcoal/70 p-5"}>
+          <p id="contact-form-title" className="theme-light-keep-dark text-sm uppercase tracking-wider text-saffron">
+            {quoteRequest ? tr("Formulaire de devis", "Quote form") : tr("Formulaire de contact", "Contact form")}
           </p>
-          <form onSubmit={handleContactSubmit} className="mt-3 space-y-3" aria-busy={submittingContact}>
+          <form
+            onSubmit={handleContactSubmit}
+            className="mt-3 space-y-3"
+            aria-labelledby="contact-form-title"
+            aria-busy={submittingContact}
+          >
             <label htmlFor="contact-name" className="sr-only">
               {tr("Votre nom", "Your name")}
             </label>
@@ -223,7 +235,7 @@ export default function ContactPanel({ sectionId, sectionClassName = "" }) {
               id="contact-subject"
               name="subject"
               type="text"
-              value={contactSubject}
+              value={subject}
               onChange={(event) => setContactSubject(event.target.value)}
               placeholder={tr("Sujet (optionnel)", "Subject (optional)")}
               className="w-full rounded-xl border border-white/20 bg-black/20 px-3 py-2 text-sm text-white placeholder:text-stone-400 focus:border-saffron focus:outline-none"
@@ -234,7 +246,7 @@ export default function ContactPanel({ sectionId, sectionClassName = "" }) {
             <textarea
               id="contact-message"
               name="message"
-              rows={4}
+              rows={quoteRequest ? 6 : 4}
               value={contactMessage}
               onChange={(event) => setContactMessage(event.target.value)}
               placeholder={tr("Votre message", "Your message")}

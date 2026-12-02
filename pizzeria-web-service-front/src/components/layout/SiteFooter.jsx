@@ -70,6 +70,7 @@ export default function SiteFooter() {
     { to: "/", label: language === "en" ? "Home" : "Accueil" },
     { to: "/menu", label: language === "en" ? "Menu" : "Menu" },
     { to: "/planing", label: language === "en" ? "Opening hours" : "Horaires" },
+    { to: "/privatisation", label: language === "en" ? "Private hire" : "Privatisation" },
     { to: "/contact", label: language === "en" ? "Contact" : "Contact" },
     { to: "/blog", label: "Blog" },
   ];

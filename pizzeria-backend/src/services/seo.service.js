@@ -13,6 +13,7 @@ const STATIC_PATHS = [
   "/pizza",
   "/planing",
   "/a-propos",
+  "/privatisation",
   "/contact",
   "/blog",
   "/camion-pizza-moselle",

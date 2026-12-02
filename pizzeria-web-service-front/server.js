@@ -65,6 +65,7 @@ const EXACT_SPA_ROUTES = new Set([
   "/tournee",
   "/tournee-camion",
   "/a-propos",
+  "/privatisation",
   "/contact",
   "/blog",
   "/mentions-legales",
@@ -100,6 +101,7 @@ const SITEMAP_STATIC_ROUTES = new Set([
   "/a-propos",
   "/blog",
   "/contact",
+  "/privatisation",
   "/gallery",
   "/menu",
   "/planing",
@@ -820,6 +822,12 @@ function buildSeoMeta(pathname, cache) {
       description:
         `Contactez ${siteName}. Informations de contact, reseaux et formulaire pour vos demandes.`,
       image: defaultImage,
+    },
+    "/privatisation": {
+      title: `Privatisation du foodtruck pizza en Moselle | ${siteName}`,
+      description:
+        "Privatisez notre foodtruck de pizzas napolitaines artisanales pour un mariage, un anniversaire ou un événement d’entreprise en Moselle. Demandez votre devis.",
+      image: "/pizza-background-1920.webp",
     },
     "/blog": {
       title: `Blog | ${siteName}`,
